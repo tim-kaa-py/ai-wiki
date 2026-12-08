@@ -99,6 +99,7 @@ Tags emerge organically within these categories. Reuse existing tags; create new
 - **Always report CONNECT updates:** which wiki pages were created or modified, which tensions were resolved, queued or held.
 - **Gists are not ingests.** Never summarize, connect or fold a gist into the wiki. Wiki pages must not reference gists.
 - **`inbox/` is empty after processing.**
+- **Commit mode:** `.claude/commit-mode` says `sync` (commit and push at the end of every turn) with the leftover review off; the author's Mac hooks read it.
 
 ## Self-documentation rule
 
