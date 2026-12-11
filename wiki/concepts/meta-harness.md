@@ -8,7 +8,8 @@ sources:
   - "summaries/2026-04-14_py_rethinking-ai-agents-rise-of-harness-engineering.md"
   - "summaries/2024-12-19_anthropic_building-effective-agents.md"
   - "summaries/2026-07-23_ai-engineer_harness-engineering-is-not-enough-why-software-factories-fail.md"
-timestamp: "2026-08-28"
+  - "summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md"
+timestamp: "2026-12-11"
 ---
 
 # Meta Harness
@@ -16,6 +17,8 @@ timestamp: "2026-08-28"
 A Stanford framework (March 2026) from **Omar Khattab** — creator of DSPy — that treats the harness itself as the optimization target. Where DSPy tunes prompts *inside* a fixed pipeline, Meta Harness rewrites the pipeline itself: structure, retrieval, memory, orchestration topology.
 
 Not to be confused with Anthropic's **"meta-harness"** product framing for Claude Managed Agents — same word, very different thing. See [Claude Managed Agents](../tools/claude-managed-agents.md) for that usage.
+
+A third usage: Jediah Katz (Cursor, AI Engineer October 2026) calls a harness that orchestrates many agents, rather than composing LLM calls, "almost like a meta harness" [11:50]. His example is a bug-fix-to-rollout automation chain, covered on [Software Factory](software-factory.md#katzs-meta-harness-a-factory-as-a-chain-of-agents). That usage names an architecture level, not an optimizer and not a product. *(Source: Jediah Katz, AI Engineer 2026-10-19)*
 
 ## The Loop
 
@@ -94,3 +97,4 @@ Both are held without choosing. The claims are not flatly contradictory — tran
 - [Omar Khattab](../people/omar-khattab.md) — the author, DSPy creator
 - [Auto Research](auto-research.md) — sibling self-improving loop at a different unit of optimization
 - [Claude Code](../tools/claude-code.md) — used as the agentic proposer in the Meta Harness loop
+- [Harness Data Flywheel](harness-flywheel.md) — Katz's account of why harness scaffolding expires, from the speaker who uses "meta harness" for multi-agent orchestration

@@ -6,7 +6,8 @@ pillar: "building"
 tags: [product-strategy, elicitation, claude-code, agents, anti-patterns, best-practices]
 sources:
   - "summaries/2026-07-27_y-combinator_boris-cherny-we-cut-80-percent-of-claude-codes-prompt.md"
-timestamp: "2026-08-03"
+  - "summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md"
+timestamp: "2026-12-11"
 ---
 
 # Product Overhang and Hobbling
@@ -63,6 +64,8 @@ See [Empathize with the Agent](empathize-with-the-agent.md) and [Prompt Engineer
 
 Overhang explains *why* the [craft of subtraction](harness-engineering.md#craft-of-subtraction) works. Every harness component and prompt line encodes an assumption about what the model can't do. When those assumptions expire, the scaffolding stops being neutral and starts hobbling — which is why Claude Code deletes and rebuilds its system prompt on every model release rather than appending to it. Prompt bloat is hobbling you inflicted on yourself and then forgot about.
 
+**The inverse case: scaffolding ahead of the model.** Jediah Katz's [harness data flywheel](harness-flywheel.md) (AI Engineer, October 2026) describes the opposite gap: a task class the model *cannot* yet do, which the harness makes feasible with prompts and guardrails until usage data trains the skill into the model, after which the harness deletes the scaffolding [06:20-06:56]. Read together, the two frames give a lifecycle for each piece of scaffolding: it starts as a frontier enabler (Katz), and once the model absorbs the skill it turns into hobbling (Cherny) unless someone deletes it. *(Source: Jediah Katz, AI Engineer 2026-10-19)*
+
 ## Related Pages
 
 - [Harness Engineering](harness-engineering.md) — the craft of subtraction; ablation as the maintenance procedure
@@ -70,3 +73,4 @@ Overhang explains *why* the [craft of subtraction](harness-engineering.md#craft-
 - [Empathize with the Agent](empathize-with-the-agent.md) — the agentic trap as the practitioner-side version of self-hobbling
 - [Dynamic Workflows](dynamic-workflows.md) — orchestration as a way to elicit more from the same model
 - [Boris Cherny](../people/boris-cherny.md) — who coined the pair
+- [Harness Data Flywheel](harness-flywheel.md) — the inverse case: scaffolding that carries the model until it learns the skill

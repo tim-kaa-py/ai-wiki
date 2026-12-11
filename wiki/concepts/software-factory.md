@@ -9,7 +9,8 @@ sources:
   - "summaries/2026-07-23_ai-engineer_harness-engineering-is-not-enough-why-software-factories-fail.md"
   - "summaries/2026-08-22_ai-engineer_coding-agents-dont-scale-themselves-neither-do-your-teams.md"
   - "summaries/2026-08-21_anthropic_the-ai-native-sdlc-playbook.md"
-timestamp: "2026-09-15"
+  - "summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md"
+timestamp: "2026-12-11"
 ---
 
 # Software Factory
@@ -112,6 +113,17 @@ What places it on this page's spectrum is where it stops the automation:
 
 Read it as a concrete implementation of Debois's triggered-supervision idea above, from a vendor with an interest in the loop running on its products, and with no outcome data attached. It describes the maintenance loop's *mechanics* (detect, diagnose, propose into review); it makes no claim about whether the codebase stays maintainable over months, so it does not bear on the open question below. Full treatment on [AI-Native SDLC](ai-native-sdlc.md).
 
+## Katz's "Meta Harness": A Factory as a Chain of Agents
+
+Jediah Katz (Cursor, AI Engineer October 2026) describes an internal factory loop in which each box is its own agent [11:19-11:41]:
+
+1. Someone reports a bug in a channel.
+2. An automation auto-triages it.
+3. A cloud agent tries to fix it and uses internal tooling to record before-and-after videos as proof.
+4. Once the fix merges and starts deploying, a rollouts product starts another agent to watch production for issues.
+
+He calls this "almost like a meta harness, which is orchestrating many agents together" [11:50], and predicts the building block of harnesses moves up from LLM calls to whole agents [16:58-17:15]. In Horthy's terms above, it automates the build, testing and feedback boxes with separate agents; like Anthropic's playbook, it says nothing about whether the codebase stays maintainable over months, so it does not bear on the open question below. No figures on how often the chain completes without a human are given. *(Source: Jediah Katz, AI Engineer 2026-10-19)*
+
 ## Unresolved Tensions
 
 ### Can the factory maintain its own codebase, or does maintenance require a human in the loop?
@@ -147,3 +159,4 @@ Both are held without choosing. The two claims may be measuring different horizo
 - [Agent Enablement](agent-enablement.md) — the organizational layer Debois argues the factory actually runs on
 - [Patrick Debois](../people/patrick-debois.md) — author of the dim-factory framing
 - [AI-Native SDLC](ai-native-sdlc.md) — Anthropic's artifact-chain blueprint for the gated factory loop
+- [Harness Data Flywheel](harness-flywheel.md) — Katz's account of harness evolution; source of the "meta harness" factory example

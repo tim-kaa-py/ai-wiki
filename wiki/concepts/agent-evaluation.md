@@ -20,7 +20,8 @@ sources:
   - "summaries/2026-08-19_ai-engineer_why-your-enterprise-tech-stack-isnt-ready-for-ai-agents.md"
   - "summaries/2026-08-22_ai-engineer_coding-agents-dont-scale-themselves-neither-do-your-teams.md"
   - "summaries/2026-08-21_anthropic_the-ai-native-sdlc-playbook.md"
-timestamp: "2026-09-15"
+  - "summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md"
+timestamp: "2026-12-11"
 ---
 
 # Agent Evaluation
@@ -161,6 +162,12 @@ Consequence for eval design: trials characterise the spread; only held-out groun
 4. **Run continuous quality evals against production, not just pre-deploy benchmarks.** The Aug-Sep 2025 postmortem noted "standard benchmarks didn't catch real-user degradation" — the bugs surfaced through `/bug` and thumbs-down feedback first.
 5. **Watch for saturation.** When pass rate exceeds 80-90%, the eval no longer differentiates. Refresh the task set.
 6. **Build balanced sets** — test both should and shouldn't behaviors.
+
+### A Score Tie Is Not a Tie: Report Cost per Task
+
+When the variable under test is the harness or agent tool rather than the model, success rate alone can hide the difference that matters. Jediah Katz (Cursor, AI Engineer October 2026) cites two studies, a UC Berkeley comparison of seven frontier models across harnesses including Pi, Codex and Claude Code on SWE-bench Lite, and an Apple/EPFL study of a dedicated MLE harness on MLE-bench: both found little score difference between harnesses, yet both found significant differences in **cost per task** [05:00-05:26], [13:16-13:38]. Neither study is named or linked in the talk, and no cost figures are given.
+
+**How to apply:** when comparing harnesses, agent tools or configurations, record cost and latency per task alongside pass rate, and treat a pass-rate tie as unresolved until cost is compared. This puts the "Price" and "Latency" criteria dimensions above into the comparison itself rather than leaving them as separate budgets. *(Source: Jediah Katz, AI Engineer 2026-10-19)*
 
 ## Known Failure Modes
 
@@ -370,3 +377,4 @@ Note the difference in emphasis from *Eval design principles* above: Anthropic's
 - *Why Your Enterprise Tech Stack Isn't Ready for AI Agents* — Christopher Lovejoy & Saul Howard, AI Engineer, 2026-08-19
 - *Coding Agents Don't Scale Themselves. Neither Do Your Teams.* — Patrick Debois, AI Engineer, 2026-08-22
 - *The AI-Native SDLC playbook* — Anthropic (Louis Claxton, Applied AI), 2026-08-21
+- *Is the Agent Harness Dead?* — Jediah Katz, AI Engineer, 2026-10-19

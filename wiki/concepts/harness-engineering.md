@@ -27,7 +27,8 @@ sources:
   - "summaries/2026-08-22_ai-engineer_coding-agents-dont-scale-themselves-neither-do-your-teams.md"
   - "summaries/2026-09-04_ray-amjad_anthropic-just-released-claude-code-mods.md"
   - "summaries/2026-11-16_ray-amjad_code-mode-is-claude-codes-biggest-harness-change-yet.md"
-timestamp: "2026-11-18"
+  - "summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md"
+timestamp: "2026-12-11"
 ---
 
 # Harness Engineering
@@ -166,6 +167,8 @@ Every harness component encodes an assumption about what the model can't do — 
 
 The harness space doesn't shrink as models improve — it moves. Re-audit the harness on every model upgrade and actively delete scaffolding that no longer earns its keep.
 
+**Why it moves: the data flywheel (Katz).** Jediah Katz (Cursor harness engineer, AI Engineer October 2026) gives the mechanism: the harness makes a task class feasible, usage data reaches the labs, models learn the skill natively, the harness deletes the scaffolding, then moves to the next frontier where models are still weak [06:20-06:56], [09:59-10:22]. Cursor also removes scaffolding continuously rather than per release: every **shim** (a deterministic patch for model misbehaviour) is registered centrally with its firings logged, and a bot opens a PR to delete any shim that stops firing [16:35-16:52]. Ablation finds lines that never earned their place; firing logs find lines that stopped earning it. See [Harness Data Flywheel](harness-flywheel.md). *(Source: Jediah Katz, AI Engineer 2026-10-19)*
+
 ### Ablation: The Named Procedure (Cherny, July 2026)
 
 Boris Cherny supplies the *method* the section above only gestures at, plus the largest published datapoint for it: **Claude Code cut 80% of its system prompt on the Opus 5 release.** The procedure is borrowed straight from research practice:
@@ -267,6 +270,25 @@ Patrick Debois puts direct counter-pressure on the section above: loops and harn
 The findings on this page that survive Debois's pressure are the payload ones — a harness that transfers across five models transfers because of what it encodes, not because its loop is special. So scope the investment advice accordingly: expect your plumbing to be replaced by a vendor's, and expect the knowledge you loaded into it to survive that swap. The organizational consequences are on [Agent Enablement](agent-enablement.md).
 
 This does not settle the [Horthy tension](#is-the-harness-the-ceiling-or-only-the-floor) below. Debois is arguing about where *competitive* value sits; Horthy about a ceiling set during RL training. A harness whose plumbing commoditizes could still be either the floor or the ceiling.
+
+### What Models Absorb and What They Cannot (Katz)
+
+Jediah Katz splits the harness into two layers [02:02-02:44]:
+
+- **Runtime layer:** where the agent loop runs and how state is stored so work can resume. Building it "is a lot like traditional software engineering."
+- **Context and orchestration layer:** which models are called when and what context they see (prompts, tools, memory, compaction, behavioural tricks). He calls it "the Wild West" and says this is what most people mean by "the harness."
+
+His claim is that what models have absorbed sits in the context layer (codebase exploration, persistence on long tasks, running tests to check work [05:54-06:08]), while what they cannot absorb sits mostly outside it [07:26-07:31]:
+
+| Stays in the harness | Why a model cannot absorb it |
+|----------------------|------------------------------|
+| **Cloud runtime** | Multi-day agent tasks cannot run on "one person's laptop, which might go to sleep" [12:28] |
+| **Trust and security** | Scoped permissions and guardrails against catastrophic actions or a leaked "$10,000 API key" [13:11-13:16] |
+| **Efficiency** | Cache hit rate, token efficiency and model mix cut cost and latency "without any hit to quality" [13:43-13:56], by his account and without figures |
+
+This is a different axis from Debois's split above. Debois asks what a **vendor** will commoditize (the plumbing); Katz asks what the **model** will absorb (context-layer tricks). Runtime and security plumbing land on the "commoditizes" side of Debois's line and the "stays in the harness" side of Katz's: they survive model progress but may still be bought rather than built. Katz's off-laptop prediction (90% of agent work off the laptop within six months [17:15-17:22]) points the same way.
+
+**How to apply:** put harness engineering effort into prompt-cache hit rate, model routing and permission scoping, not into teaching the model how to code; and when comparing harnesses, measure cost and latency per task alongside success rate. *(Source: Jediah Katz, AI Engineer 2026-10-19)*
 
 ## Shared Harness Artifacts Are an Attack Surface
 
@@ -501,6 +523,71 @@ Dex Horthy argues there is a class of failure the harness cannot reach at all �
 
 Both are held without choosing. Horthy's position is that the harness raises the floor while the ceiling is set during RL; the benchmark evidence on this page measures gains well below that ceiling, so neither claim directly falsifies the other. Horthy also concedes he cannot prove the maintainability gap, since no benchmark for it exists. What is unsettled is whether harness investment keeps paying as models improve, or whether it saturates against a training-set limit.
 
+### Does harness choice materially change agent benchmark scores?
+
+*Surfaced: 2026-12-11 (ingest of 2026-10-19_ai-engineer_is-the-agent-harness-dead).*
+
+This page's [Headline Findings](#headline-findings) report a large harness effect on score:
+
+> "6x performance variation from the harness alone — Stanford measurement; LangChain's coding agent jumped from outside the top 30 to rank 5 on terminal-bench by modifying only harness infrastructure."
+> — [Omar Khattab, *Rethinking AI Agents: The Rise of Harness Engineering*](../../summaries/2026-04-14_py_rethinking-ai-agents-rise-of-harness-engineering.md)
+
+Jediah Katz (Cursor) cites a UC Berkeley comparison of frontier models across harnesses that found little score effect on newer models:
+
+> "particularly on the newer, smarter models, ... the choice of harnesses did not actually make a difference significantly in the score on [SWE-bench] Lite"
+> "A fancy harness in this day and age no longer adds coding intelligence."
+> — [Jediah Katz, *Is the Agent Harness Dead?*](../../summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md) [05:14], [05:45]
+
+Both are held without choosing. The two measurements use different benchmarks (terminal-bench against SWE-bench Lite) and, by Katz's own qualifier, different model generations; Katz names no study title or link, and his claim covers score only, since the same study found cost-per-task differences (see [Agent Evaluation § A Score Tie Is Not a Tie](agent-evaluation.md#a-score-tie-is-not-a-tie-report-cost-per-task)). What is unsettled is whether the harness effect on score has shrunk as models improved, or whether it depends on the benchmark.
+
+### Does harness choice dominate, or barely move coding scores?
+
+*Surfaced: 2026-12-11 (ingest of 2026-10-19_ai-engineer_is-the-agent-harness-dead).*
+
+Florian Buetow's controlled experiment, in [Harness-Over-Model](#harness-over-model-buetows-controlled-tdd-experiment) above, concludes:
+
+> "Because the variable that flipped the outcome was the harness — tools, prompting, memory layer, tool execution — not the model, harness choice dominates."
+> — [Florian Buetow, *Beyond Coding*](../../summaries/2026-06-10_beyond-coding_engineers-solving-code-review-bottlenecks.md) (2026-06-10)
+
+Jediah Katz reports the opposite for benchmark scores on newer models:
+
+> "particularly on the newer, smarter models, ... the choice of harnesses did not actually make a difference significantly in the score on [SWE-bench] Lite"
+> — [Jediah Katz, *Is the Agent Harness Dead?*](../../summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md) [05:14]
+
+Both are held without choosing. Buetow's evidence is one setup that passed under one harness and failed under another; Katz's is a benchmark comparison across harnesses. A single flipped outcome and a small average difference may both be true, so neither directly falsifies the other. What is unsettled is whether "harness choice dominates" holds beyond setups that one harness breaks outright.
+
+### Is an optimized harness long-lived IP, or self-obsoleting scaffolding?
+
+*Surfaced: 2026-12-11 (ingest of 2026-10-19_ai-engineer_is-the-agent-harness-dead).*
+
+[Harness as Reusable Asset](#harness-as-reusable-asset) above treats the optimized harness as durable:
+
+> "Unlike a prompt or a model weight, an optimized harness is long-lived IP: ... Compounds across re-runs against future models"
+> — [Omar Khattab, *Rethinking AI Agents: The Rise of Harness Engineering*](../../summaries/2026-04-14_py_rethinking-ai-agents-rise-of-harness-engineering.md)
+
+Jediah Katz argues that the harness works itself out of a job:
+
+> "It turns out the harness is actually making itself obsolete through what I call the data flywheel."
+> — [Jediah Katz, *Is the Agent Harness Dead?*](../../summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md) [06:20]
+
+Both are held without choosing. Katz scopes the obsolescence to the context and orchestration layer: in his account the cloud runtime, trust and security, and efficiency work (cache hit rate, token efficiency, model mix) stay in the harness (see [What Models Absorb and What They Cannot](#what-models-absorb-and-what-they-cannot-katz) and [Harness Data Flywheel](harness-flywheel.md)). What is unsettled is whether the parts Khattab's transfer results come from sit in the layer Katz expects models to absorb; neither source settles it.
+
+### Should a harness expose its internals to users?
+
+*Surfaced: 2026-12-11 (ingest of 2026-10-19_ai-engineer_is-the-agent-harness-dead).*
+
+[Don't Hide the System Prompt](#dont-hide-the-system-prompt) above reports Notion's position:
+
+> "Notion explicitly doesn't treat its system prompt or tool list as secret sauce. Exposing the agent's tool surface builds user trust and turns power users into better prompters — they know what the agent can actually do."
+> — [Notion engineers, *Latent Space: Notion's Token Town*](../../summaries/2026-04-15_latent-space_notion-token-town-mcp-clis-software-factory.md)
+
+Jediah Katz describes the opposite trend among agent products, and argues for it:
+
+> "less and less of the harness inner workings are being exposed to the user. ... [Hyrum's] law, which says that anything that you expose to users, they will come to depend on. ... one advantage is that there's less change management to deal with and you can iterate much faster."
+> — [Jediah Katz, *Is the Agent Harness Dead?*](../../summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md) [14:53]-[15:15]
+
+Both are held without choosing. Katz concedes "there are trade-offs" to giving users less visibility. The two positions optimise for different things: Notion for user trust and better prompting, Katz for iteration speed and less change management. What is unsettled is which of those wins for a given product, and whether exposing internals invites the dependence Hyrum's law predicts.
+
 ## Related Pages
 
 - [Natural Language Harness](natural-language-harness.md) — NLH, execution contracts, three-layer separation
@@ -527,3 +614,4 @@ Both are held without choosing. Horthy's position is that the harness raises the
 - [Dynamic Workflows](dynamic-workflows.md) — orchestration as an axis of test-time compute
 - [Claude Code Mods](../tools/claude-code-mods.md) — Claude Code's harness made programmable: Observe / Rewrite / Answer middleware on every event
 - [Agent Enablement](agent-enablement.md) — Debois's organizational layer; holds an unresolved claim that the generic harness commoditizes
+- [Harness Data Flywheel](harness-flywheel.md) — Katz's mechanism for why scaffolding expires and the harness moves to the next frontier; shim tracking

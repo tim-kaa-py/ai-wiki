@@ -14,7 +14,8 @@ sources:
   - "summaries/2026-05-06_claude-code-docs_features-overview.md"
   - "summaries/2026-04-24_ai-engineer_workflow-for-ai-coding-matt-pocock.md"
   - "summaries/2026-06-29_nate-herk_stanford-storm-method-claude-research-skill.md"
-timestamp: "2026-07-25"
+  - "summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md"
+timestamp: "2026-12-11"
 ---
 
 # Agent Orchestration Patterns (Anthropic's Five Canonical)
@@ -88,6 +89,10 @@ The 15× cost rule: orchestrator-worker is only worth it when task value exceeds
 
 A second worked example of orchestrator-worker, this time with an explicit evaluator-optimizer twist baked in: Matt Pocock's **Sandcastle** TypeScript library runs `planner → per-issue implementer in worktree+sandbox → reviewer → merger`. Sonnet for the implementers (one per issue), Opus for the reviewer with a fresh context. The reviewer can reject and the merger can defer, so the loop is structurally evaluator-optimizer rather than fire-and-forget orchestrator-worker. See [Parallel Agent Patterns § Sandcastle](parallel-agent-patterns.md#pattern-4-sandcastle--worktreesandbox-afk-pipeline-pocock). *(Source: Matt Pocock, AI Engineer 2026)*
 
+## Concrete Example: Long-Lived Coordinators (Katz)
+
+A third orchestrator-worker shape, this one persistent rather than per-task: Jediah Katz (Cursor, AI Engineer October 2026) describes his autonomous-colleague product (spelled "GrokBot" as heard in the talk; spelling unverified) as running "not based off of one-off chats, but long-lived coordinator bots that orchestrate a fleet of worker agents" [08:05-08:16]. His analogy: a lawyer who deals with the client and owns strategy, farming tasks out to paralegals [08:16-08:23]. The difference from the research system and Sandcastle above is lifetime: the orchestrator outlives any single task and holds the relationship with the user. The talk gives no detail on how coordinators and workers share state, communicate or recover from failure, so treat it as a shape, not a design. *(Source: Jediah Katz, AI Engineer 2026-10-19)*
+
 ## Hub-and-Spoke vs Peer-to-Peer (Subagents vs Agent Teams)
 
 Anthropic's May 2026 Claude Code docs draw an explicit architectural line between two flavors of orchestrator-worker:
@@ -141,6 +146,18 @@ Read: **more structure is not always better.** Default to the smallest harness t
 > "If you cut a phase for speed, cut the historian, not the verifier."
 
 The two sources operate in different domains — coding agents with automatic test oracles (NLH's SWE-bench / OS World) versus research with no ground-truth oracle (STORM) — which is an untested hypothesis for why they diverge, not an established reconciliation.
+
+### Does orchestration choice materially change benchmark scores? (surfaced 2026-12-11)
+
+**Existing position** — *source: `summaries/2026-04-14_py_rethinking-ai-agents-rise-of-harness-engineering.md` (this page § Why Patterns Matter More Than Models):*
+
+> "Stanford + LangChain documented a **6x performance variation** attributable to orchestration alone."
+
+**New position** — *source: `summaries/2026-10-19_ai-engineer_is-the-agent-harness-dead.md` (Jediah Katz, Cursor, citing a UC Berkeley comparison across harnesses) [05:14]:*
+
+> "particularly on the newer, smarter models, ... the choice of harnesses did not actually make a difference significantly in the score on [SWE-bench] Lite"
+
+Both are held without choosing. The two measurements use different benchmarks (terminal-bench against SWE-bench Lite) and, by Katz's qualifier, different model generations; Katz's claim covers score only, not cost per task. The same tension is held on [Harness Engineering § Unresolved Tensions](harness-engineering.md#does-harness-choice-materially-change-agent-benchmark-scores).
 
 ## Related Pages
 
